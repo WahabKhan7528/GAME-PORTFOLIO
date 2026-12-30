@@ -1,0 +1,8 @@
+/* At least a screen tall in every state, also while its content is still on the way */
+.playground {
+  min-height: 100lvh;
+}
+.plain {
+  grid-column: 1 / -1;
+  padding-block: var(--s-5);
+}

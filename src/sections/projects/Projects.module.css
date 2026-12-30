@@ -1,0 +1,11 @@
+/* At least a screen tall in every state, also while its content is still on the way */
+.projects {
+  min-height: 100lvh;
+}
+:global([data-stage='live']) .projects[data-ground] {
+  background: none;
+}
+.plain {
+  grid-column: 1 / -1;
+  padding-block: var(--s-5);
+}

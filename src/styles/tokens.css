@@ -1,0 +1,121 @@
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* The text can be read before the font is there. These stand-ins take up the same room, so that no line breaks differently and nothing jumps when it
+   arrives. Widths measured against the site's own texts */
+@font-face {
+  /* Headlines */
+  font-family: 'Archivo Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Liberation Sans Bold');
+  font-stretch: 62% 87%;
+  font-weight: 100 900;
+  size-adjust: 66.5%;
+  ascent-override: 132.0%;
+  descent-override: 31.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  /* Text */
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Liberation Sans');
+  font-stretch: 88% 104%;
+  font-weight: 100 599;
+  size-adjust: 99.5%;
+  ascent-override: 88.2%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  /* Buttons */
+  font-family: 'Archivo Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Liberation Sans Bold');
+  font-stretch: 88% 104%;
+  font-weight: 600 900;
+  size-adjust: 95%;
+  ascent-override: 92.4%;
+  descent-override: 22.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  /* Labels */
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Liberation Sans');
+  font-stretch: 105% 125%;
+  font-weight: 100 900;
+  size-adjust: 115%;
+  ascent-override: 76.3%;
+  descent-override: 18.3%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --c-black: #080808;
+  --c-ink: #111111;
+  --c-charcoal: #191919;
+  --c-graphite: #292929;
+  --c-iron: #414141;
+  --c-mid: #737373;
+  --c-ash: #a3a3a3;
+  --c-paper: #e5e5e5;
+  --c-soft: #f5f5f5;
+  --c-white: #ffffff;
+
+  --font: 'Archivo', 'Archivo Fallback', sans-serif;
+
+  --t-label: clamp(0.8125rem, 0.79rem + 0.1vw, 0.9375rem);
+  --t-body: clamp(1rem, 0.96rem + 0.2vw, 1.1875rem);
+  --t-lead: clamp(1.25rem, 1.08rem + 0.85vw, 2.125rem);
+  --t-title: clamp(2rem, 1.4rem + 3vw, 4.75rem);
+  --t-display: clamp(3.25rem, 1.2rem + 10.2vw, 13.5rem);
+
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: clamp(1.5rem, 1.3rem + 1vw, 2.5rem);
+  --s-4: clamp(2.5rem, 2rem + 2.5vw, 5rem);
+  --s-5: clamp(5rem, 3.5rem + 7.5vw, 13rem);
+
+  --margin: clamp(1.25rem, 0.5rem + 3.75vw, 6rem);
+  --gutter: clamp(1rem, 0.6rem + 1.25vw, 2rem);
+  --columns: 4;
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --columns: 12;
+  }
+}
+
+/* Components use these roles, never raw colours */
+@layer base {
+  [data-ground] {
+    background: var(--ground);
+    color: var(--text);
+  }
+}
+:root,
+[data-ground='dark'] {
+  --ground: var(--c-ink);
+  --surface: var(--c-charcoal);
+  --text: var(--c-soft);
+  --text-2: var(--c-ash);
+  --line: var(--c-iron);
+}
+[data-ground='light'] {
+  --ground: var(--c-paper);
+  --surface: var(--c-soft);
+  --text: var(--c-ink);
+  --text-2: var(--c-iron);
+  --line: var(--c-ash);
+}
+[data-ground='black'] {
+  --ground: var(--c-black);
+  --surface: var(--c-ink);
+  --text: var(--c-soft);
+  --text-2: var(--c-ash);
+  --line: var(--c-graphite);
+}

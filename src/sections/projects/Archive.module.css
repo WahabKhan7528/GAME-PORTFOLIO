@@ -1,0 +1,634 @@
+.archive {
+  /* The gesture of this section: a straight cut that slides (see `slide` in motion.ts) */
+  --slide: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* The whole building, before and while it is cut */
+.intro {
+  height: 185lvh;
+}
+.panel {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  align-content: center;
+}
+.words {
+  grid-column: 1 / calc(var(--columns) / 2);
+}
+.words h2 {
+  font-size: calc(var(--t-title) * 1.45);
+}
+.halves {
+  position: relative;
+  width: fit-content;
+  /* Space for the lower half to come from */
+  padding-right: 0.45em;
+}
+.halves span {
+  display: block;
+}
+/* With motion the word is there twice, and each copy shows one half */
+.halves span + span {
+  position: absolute;
+  inset: 0 0.45em 0 0;
+}
+.words :global(.t-lead) {
+  margin-top: 1.1rem;
+  max-width: 24ch;
+}
+.directory {
+  margin-top: var(--s-4);
+  border-top: 2px solid var(--text);
+}
+.directory li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.directory a {
+  font-size: calc(var(--t-title) * 0.6);
+  font-weight: 650;
+  font-stretch: 62%;
+  line-height: 1;
+  text-decoration: none;
+}
+.directory a::after {
+  /* The whole line is the target */
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+/* Stands in for the canvas where there is no 3D */
+.still {
+  display: none;
+  height: auto;
+}
+
+/* One game */
+.entry {
+  --room: min(100%, (100svh - 0.74 * var(--t-display) - 9.5rem) * 16 / 9);
+  /* The composition needs twelve columns on small landscape screens too */
+  --columns: 12;
+  position: relative;
+  min-height: 100lvh;
+  align-content: center;
+  row-gap: 0;
+  padding-block: 5.5rem 4rem;
+  background: var(--ground);
+}
+.head {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.title {
+  flex: 1;
+  position: relative;
+  font-size: calc(var(--t-display) * 0.74);
+  /* Space for the lower half to come from */
+  padding-right: 0.4em;
+  /* The letters stand on the slab above the room */
+  line-height: 0.94;
+  margin-bottom: 0.1em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.title span,
+.title::after {
+  display: block;
+  transition:
+    transform 0.7s var(--slide),
+    clip-path 0.7s var(--slide);
+}
+.title span {
+  clip-path: inset(-0.1em -1em 46% -1em);
+}
+.title::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0 0.4em 0 0;
+  clip-path: inset(53.4% -1em -0.2em -1em);
+}
+.status {
+  white-space: nowrap;
+}
+/* Built or still on paper, as in Skills */
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.5em;
+  border: 1.5px solid var(--text);
+}
+.status[data-status='prototype']::before {
+  background: linear-gradient(90deg, var(--text) 50%, transparent 50%);
+}
+.status[data-status='released']::before {
+  background: var(--text);
+}
+.room {
+  grid-column: 1 / 9;
+  grid-row: 2;
+  position: relative;
+  width: var(--room);
+  aspect-ratio: 16 / 9;
+}
+.room::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--text);
+  pointer-events: none;
+}
+.facts {
+  grid-column: 9 / -1;
+  grid-row: 2;
+  /* Stands on the floor of the room */
+  align-self: end;
+  padding-left: calc(var(--gutter) * 0.5);
+}
+.facts dl {
+  margin-top: var(--s-3);
+  border-top: 2px solid var(--text);
+}
+.facts dl > div {
+  /* The answer goes below the question where there is no room beside it */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  flex: 0 1 6.5rem;
+  color: var(--text-2);
+}
+.facts dd {
+  flex: 1 1 5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: var(--s-3);
+}
+.actions a {
+  padding-block: 0.6rem;
+  text-decoration: none;
+}
+.read {
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+}
+.entry[data-mirrored='true'] .head {
+  grid-column: 5 / -1;
+}
+.entry[data-mirrored='true'] .room {
+  grid-column: 5 / -1;
+}
+.entry[data-mirrored='true'] .facts {
+  grid-column: 1 / 5;
+  padding: 0 calc(var(--gutter) * 0.5) 0 0;
+}
+
+/* Nothing to show yet: the room itself */
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+}
+.drawing path {
+  fill: none;
+  stroke: var(--c-ash);
+  stroke-width: 2.5;
+}
+.drawing .lit {
+  fill: var(--c-graphite);
+  stroke: none;
+}
+.drawing .faint {
+  stroke: var(--c-iron);
+}
+.drawing .solid {
+  fill: var(--c-ash);
+}
+.drawing .sheet {
+  fill: var(--c-paper);
+  stroke: var(--c-black);
+  stroke-width: 10;
+}
+.waiting {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto 0 0;
+  padding: 0.55rem 0.9rem;
+  background: var(--text);
+  color: var(--ground);
+}
+
+/* Pictures and video */
+.viewer,
+.frames {
+  position: absolute;
+  inset: 0;
+}
+.frames {
+  overflow: clip;
+  background: var(--c-black);
+}
+.frame {
+  position: absolute;
+  inset: 0;
+}
+.frame img,
+.frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.frame[data-role='off'] {
+  visibility: hidden;
+}
+.frame[data-role='now'] {
+  z-index: 1;
+}
+.frame[data-role='now'][data-from='right'] {
+  animation: from-right 0.7s var(--slide);
+}
+.frame[data-role='now'][data-from='left'] {
+  animation: from-left 0.7s var(--slide);
+}
+@keyframes from-right {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes from-left {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.play {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0 auto;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--text);
+  color: var(--ground);
+}
+/* A dimension line under the room, one length for each picture */
+.picker {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  gap: 0.5rem;
+}
+.picker li {
+  flex: 1;
+}
+.picker button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+}
+.picker button::before {
+  content: '';
+  position: absolute;
+  inset: 0.9rem 0 auto;
+  height: 2px;
+  background: var(--c-mid);
+}
+.picker button:hover::before {
+  background: var(--text);
+}
+.picker [aria-pressed='true']::before {
+  height: 6px;
+  background: var(--text);
+}
+
+/* While the 3D stage is live, the rooms are windows onto it and open when the camera has arrived */
+:global([data-stage='live'][data-motion='full']) .entry {
+  background: none;
+}
+/* Room for the flight from one game to the next: it starts when the last picture has left the screen */
+:global([data-motion='full']:not([data-stage='off'])) .entry + .entry {
+  margin-top: 45lvh;
+}
+:global([data-stage='live'][data-motion='full']) .drawing {
+  display: none;
+}
+:global([data-motion='full']) .facts,
+:global([data-motion='full']) .waiting,
+:global([data-motion='full']) .status,
+:global([data-motion='full']) .viewer {
+  transition: clip-path 0.55s var(--slide);
+  clip-path: inset(-1px -1rem -3rem -1rem);
+}
+:global([data-stage='live'][data-motion='full']) .room::after {
+  transition: opacity 0.2s linear;
+}
+:global([data-motion='full']) .entry[data-open='false'] {
+  /* Painted ahead of time, so that opening is only movement */
+  & .title span,
+  & .title::after,
+  & .facts,
+  & .waiting {
+    will-change: transform, clip-path;
+  }
+  & .title span {
+    clip-path: inset(-0.1em 100% 46% -1em);
+    transform: translateX(-0.32em);
+  }
+  & .title::after {
+    clip-path: inset(53.4% -1em -0.2em 100%);
+    transform: translateX(0.32em);
+  }
+  & .facts,
+  & .waiting,
+  & .status {
+    clip-path: inset(-1px 100% -3rem -1rem);
+  }
+  & .viewer {
+    clip-path: inset(50% -1rem 50% -1rem);
+  }
+}
+:global([data-stage='live'][data-motion='full']) .entry[data-open='false'] .room::after {
+  opacity: 0;
+}
+:global([data-motion='reduced']) .title :is(span, &::after) {
+  transition: none;
+}
+:global([data-motion='reduced']) .frame {
+  animation: none !important;
+}
+
+:global([data-stage='off']) .intro {
+  height: auto;
+}
+:global([data-stage='off']) .panel {
+  position: static;
+  height: auto;
+  min-height: 80svh;
+  padding-block: var(--s-5);
+}
+:global([data-stage='off']) .still {
+  display: block;
+  grid-column: 7 / -1;
+  grid-row: 1;
+  align-self: center;
+}
+:global([data-motion='reduced']) .intro {
+  height: 100lvh;
+}
+
+/* Tall screens: the room stays in place while a sheet of text slides up over it */
+@media (max-aspect-ratio: 23 / 20) {
+  .intro {
+    height: auto;
+    min-height: 150lvh;
+  }
+  .panel {
+    position: static;
+    height: auto;
+    padding: 0;
+  }
+  .heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    height: 100svh;
+    padding: 0 var(--margin) calc(var(--s-4) + 4rem);
+  }
+  .words,
+  :global([data-stage='off']) .still {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .words :global(.t-lead) {
+    max-width: 30ch;
+  }
+  /* The list slides over the building once it has been cut open */
+  .directory {
+    margin-top: 55svh;
+    padding: 0.5rem var(--margin) var(--s-4);
+    background: var(--ground);
+  }
+  :global([data-motion='full']:not([data-stage='off'])) .entry + .entry {
+    margin-top: 0;
+  }
+  .entry,
+  .entry[data-mirrored='true'] {
+    grid-template-rows: 47svh auto 1fr;
+    padding: 13svh 0 0;
+  }
+  .entry .room,
+  .entry[data-mirrored='true'] .room {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 13svh;
+    justify-self: center;
+    width: min(100% - 2 * var(--margin), 41svh * 4 / 3);
+    /* For the line that hangs below it */
+    margin-bottom: 3rem;
+    aspect-ratio: 4 / 3;
+  }
+  .entry .head,
+  .entry .facts,
+  .entry[data-mirrored='true'] .head,
+  .entry[data-mirrored='true'] .facts {
+    z-index: 1;
+    grid-column: 1 / -1;
+    padding: 0 max(var(--margin), env(safe-area-inset-right)) 0 max(var(--margin), env(safe-area-inset-left));
+    background: var(--ground);
+  }
+  .entry .head {
+    grid-row: 2;
+    flex-wrap: wrap;
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--text);
+  }
+  .title {
+    flex: 1 0 100%;
+    order: 1;
+    font-size: calc(var(--t-display) * 1.05);
+  }
+  .entry .facts {
+    grid-row: 3;
+    align-self: stretch;
+    padding-top: 0.75rem;
+    padding-bottom: calc(var(--s-4) + 4.5rem);
+  }
+  /* Below the room, where it hides nothing */
+  .waiting {
+    inset: 100% auto auto 0;
+  }
+  /* The sheet has to stay closed, or the room would show through it */
+  :global([data-motion='full']) .entry[data-open='false'] .facts {
+    clip-path: none;
+  }
+  :global([data-stage='off']) .intro {
+    min-height: 0;
+  }
+  :global([data-motion='reduced']) .intro {
+    min-height: 100lvh;
+  }
+  :global([data-stage='off']) .heading {
+    height: auto;
+    padding-block: var(--s-5) var(--s-3);
+  }
+  :global([data-stage='off']) .directory,
+  :global([data-motion='reduced']) .directory {
+    margin-top: 0;
+  }
+  :global([data-stage='off']) .entry,
+  :global([data-motion='reduced']) .entry {
+    grid-template-rows: auto auto auto;
+    padding-top: var(--s-4);
+  }
+  :global([data-stage='off']) .entry .room,
+  :global([data-motion='reduced']) .entry .room {
+    grid-row: 1;
+    position: relative;
+    top: 0;
+    margin-bottom: 3.25rem;
+  }
+}
+/* Landscape phones */
+@media (max-height: 33.99rem) and (min-aspect-ratio: 23 / 20) {
+  .entry {
+    --room: min(100%, (100svh - 7.5rem) * 16 / 9);
+    padding-block: 4.5rem 2.5rem;
+  }
+  .words h2 {
+    font-size: var(--t-title);
+  }
+  .title {
+    font-size: calc(var(--t-display) * 0.6);
+  }
+  .facts dl {
+    margin-top: 0.9rem;
+  }
+  .facts dl > div {
+    padding-block: 0.25rem;
+  }
+  .facts dt {
+    flex-basis: 5rem;
+  }
+}
+
+/* The case study: a sheet of paper that opens out of the room */
+.study {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.study::backdrop {
+  background: none;
+}
+.page {
+  min-height: calc(100% + 1px);
+  padding-bottom: var(--s-5);
+}
+.bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem max(var(--margin), env(safe-area-inset-right)) 0.75rem max(var(--margin), env(safe-area-inset-left));
+  background: var(--ground);
+  border-bottom: 2px solid var(--text);
+}
+.bar button {
+  min-height: 2.75rem;
+  padding-inline: 1.5rem;
+  background: var(--text);
+  color: var(--ground);
+}
+.name {
+  grid-column: 1 / -1;
+  margin-top: var(--s-4);
+  overflow-wrap: anywhere;
+}
+.overview {
+  grid-column: 1 / -1;
+  margin-block: var(--s-3) var(--s-4);
+  max-width: 42ch;
+}
+.chapter {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 1rem;
+  padding-block: var(--s-3);
+  border-top: 2px solid var(--text);
+}
+.chapter h3 {
+  grid-column: 1 / -1;
+  font-size: calc(var(--t-title) * 0.72);
+}
+.chapter ul {
+  grid-column: 1 / -1;
+}
+.chapter li {
+  max-width: 62ch;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.chapter li:first-child {
+  padding-top: 0;
+}
+.plate {
+  grid-column: 1 / -1;
+  margin-top: var(--s-3);
+}
+.plate img {
+  width: 100%;
+  height: auto;
+}
+.plate figcaption {
+  margin-top: 0.6rem;
+}
+@media (min-width: 60rem) {
+  .chapter h3 {
+    grid-column: 1 / 5;
+  }
+  .chapter ul {
+    grid-column: 6 / -1;
+  }
+  .plate {
+    grid-column: 3 / -1;
+  }
+}

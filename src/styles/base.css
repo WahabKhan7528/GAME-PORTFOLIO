@@ -1,0 +1,170 @@
+/* In a layer, so that the styles of a component always win, in whatever order the files end up in the one sheet of the build */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    background: var(--c-ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  html.lenis {
+    height: auto;
+  }
+  body {
+    font: 400 var(--t-body) / 1.5 var(--font);
+    color: var(--text);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+  ul,
+  ol {
+    list-style: none;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--c-mid);
+    color: var(--c-white);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    font-stretch: 62%;
+    line-height: 0.88;
+    letter-spacing: -0.008em;
+    word-spacing: 0.06em;
+    text-wrap: balance;
+  }
+  p {
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  .t-display {
+    font-size: var(--t-display);
+  }
+  .t-title {
+    font-size: var(--t-title);
+    line-height: 0.95;
+  }
+  .t-lead {
+    font-size: var(--t-lead);
+    line-height: 1.28;
+    max-width: 34ch;
+  }
+  .t-label {
+    font-size: var(--t-label);
+    font-weight: 500;
+    font-stretch: 112%;
+    line-height: 1.4;
+  }
+  .muted {
+    color: var(--text-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-inline: max(var(--margin), env(safe-area-inset-left)) max(var(--margin), env(safe-area-inset-right));
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 100;
+    inset: var(--s-2) auto auto var(--s-2);
+    padding: 0.75rem 1.25rem;
+    background: var(--c-soft);
+    color: var(--c-ink);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* How buttons and links answer: a straight cut slides across from the left, as everywhere on the site */
+  .cut {
+    background: linear-gradient(var(--ground), var(--ground)) 0 0 / 0% 100% no-repeat var(--text);
+    box-shadow: inset 0 0 0 1.5px var(--text);
+    color: var(--ground);
+  }
+  .ruled {
+    padding-bottom: 0.12em;
+    background:
+      linear-gradient(currentColor, currentColor) 0 100% / 0% 2.5px no-repeat,
+      linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    text-decoration: none;
+  }
+  [data-motion='full'] .cut {
+    /* The letters change when the cut has reached them */
+    transition:
+      background-size 0.36s cubic-bezier(0.76, 0, 0.24, 1),
+      color 0s 0.15s;
+  }
+  [data-motion='full'] .ruled {
+    transition: background-size 0.36s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  @media (hover: hover) {
+    .cut:hover {
+      background-size: 100% 100%;
+      color: var(--text);
+    }
+    .ruled:hover {
+      background-size:
+        100% 2.5px,
+        100% 1px;
+    }
+  }
+  .cut:active {
+    translate: 0 1px;
+  }
+
+  /* Above the canvas, which is fixed behind everything */
+  main > section,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-sample
+test-results
+playwright-report
+*.local
+*.blend1
+blender/work
+.venv
+__pycache__

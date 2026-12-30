@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Abdul Wahab Khan Arib, Game Developer</title>
+    <meta name="description" content="Game developer and software engineer building interactive worlds and the gameplay systems behind them. Includes Echo Protocol, a stealth puzzle game playable in the browser." />
+    <meta name="theme-color" content="#111111" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Abdul Wahab Khan Arib, Game Developer" />
+    <meta property="og:description" content="Interactive worlds and the gameplay systems behind them." />
+    <!-- Make this address absolute once the domain is known; most sites ignore relative ones -->
+    <meta property="og:image" content="/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Before anything is painted: whether things may move. The same rule as in src/stores/app.ts -->
+    <script>
+      try {
+        var motion = localStorage.getItem('awk:motion')
+      } catch (e) {}
+      document.documentElement.dataset.motion = motion === 'full' || motion === 'reduced' ? motion : matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full'
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abdul Wahab Khan Arib",
+        "jobTitle": "Game Developer",
+        "url": "https://www.wahabkhan.me/",
+        "sameAs": ["https://github.com/WahabKhan7528", "https://www.linkedin.com/in/abdul-wahab-khan-arib/"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>The 3D world and the game need JavaScript. Everything else can be read without it.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

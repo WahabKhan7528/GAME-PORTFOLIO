@@ -1,0 +1,46 @@
+/* Two lift doors. Each carries half of the same word, so it is whole only while they are shut. Above the page, under the menu */
+.doors {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  overflow: clip;
+  touch-action: none;
+}
+.door {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: clip;
+  background: #161616;
+  color: var(--c-soft);
+}
+.door + .door {
+  inset: 0 0 0 50%;
+}
+/* The rubber edges where the doors meet */
+.door::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 2px;
+  background: var(--c-iron);
+}
+.door + .door::after {
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: var(--c-black);
+}
+.door p {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  max-width: none;
+  font-size: calc(var(--t-display) * 1.1);
+  font-weight: 650;
+  font-stretch: 62%;
+  line-height: 1;
+}
+.door + .door p {
+  left: -50vw;
+}

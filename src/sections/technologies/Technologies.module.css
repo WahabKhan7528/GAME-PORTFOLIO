@@ -1,0 +1,184 @@
+/* A window onto the canvas, like About */
+:global([data-stage='live']) .skills[data-ground] {
+  background: none;
+}
+.skills {
+  height: 195lvh;
+}
+.panel {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 40rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.25rem, 4.5svh, 3.25rem);
+  padding-block: 5rem 2rem;
+}
+.head > *,
+.module {
+  /* Half of the grid, however many columns it has */
+  grid-column: 1 / calc(var(--columns) / 2 + 1);
+}
+.key {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 1rem;
+}
+/* Built or still on paper: the mark says which */
+.key span::before,
+.list > li::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.5em;
+  border: 1.5px solid var(--text);
+  transform: scale(var(--mark, 1));
+}
+[data-level='established']::before {
+  background: var(--text);
+}
+.modules {
+  row-gap: clamp(1rem, 3.4svh, 2.25rem);
+}
+.module {
+  position: relative;
+}
+.module h3 {
+  font-size: calc(var(--t-title) * 0.72);
+  line-height: 1;
+}
+.module button {
+  display: block;
+  font: inherit;
+  font-stretch: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  text-align: left;
+}
+.module button::after {
+  /* The whole block is the target, not only the words */
+  content: '';
+  position: absolute;
+  inset: -0.5rem 0;
+}
+.module .muted {
+  margin-top: 0.3rem;
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.35rem;
+  margin-top: 0.55rem;
+  max-width: 34rem;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.lines path {
+  fill: none;
+  stroke: var(--c-mid);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.lines rect {
+  fill: var(--c-paper);
+  stroke: var(--c-iron);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.lines [data-active='true'] path {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.lines [data-active='true'] rect {
+  fill: var(--text);
+  stroke: var(--text);
+}
+:global(html:not([data-stage='live'])) .lines {
+  display: none;
+}
+
+/* Without 3D it is a list, and takes the room of a list */
+:global([data-stage='off']) .skills {
+  height: auto;
+}
+:global([data-stage='off']) .panel {
+  position: static;
+  height: auto;
+  padding-block: var(--s-5);
+}
+
+/* Tall screens: each module of the building above its own sheet of text */
+@media (max-aspect-ratio: 23 / 20) {
+  .skills {
+    height: auto;
+  }
+  .panel {
+    position: static;
+    display: block;
+    height: auto;
+    padding: 0;
+  }
+  .head {
+    padding-block: var(--s-5) var(--s-3);
+    background: var(--ground);
+  }
+  .head > *,
+  .module {
+    grid-column: 1 / -1;
+  }
+  .modules {
+    row-gap: 0;
+    padding-inline: 0;
+  }
+  .module {
+    padding-top: 58svh;
+  }
+  .module:last-child {
+    padding-bottom: 0;
+  }
+  .module button::after {
+    content: none;
+  }
+  .sheet {
+    padding: var(--s-2) var(--margin) var(--s-4);
+    border-top: 2px solid var(--text);
+    background: var(--ground);
+  }
+  .module h3 {
+    font-size: var(--t-title);
+  }
+  .module:last-child .sheet {
+    padding-bottom: calc(var(--s-4) + 4.5rem);
+  }
+  .lines {
+    display: none;
+  }
+  :global([data-stage='off']) .module {
+    padding-top: 0;
+  }
+}
+/* Landscape phones: everything stays readable, the picture gives way */
+@media (max-height: 40rem) and (min-aspect-ratio: 23 / 20) {
+  .skills {
+    height: auto;
+  }
+  .panel {
+    position: static;
+    height: auto;
+    min-height: 100svh;
+    padding-block: 3rem;
+  }
+  .lines {
+    display: none;
+  }
+}

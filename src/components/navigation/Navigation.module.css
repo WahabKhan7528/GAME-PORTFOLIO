@@ -1,0 +1,356 @@
+/* Sizes are in pixels because the pieces are cut to shape in pixels (PIECE in Navigation.tsx). Zooming the page still enlarges all of it */
+.nav {
+  --piece: #262626;
+  --edge: var(--c-iron);
+  --up: 0;
+  position: fixed;
+  z-index: 50;
+  inset: max(16px, env(safe-area-inset-top)) 0 auto;
+  height: 0;
+  color: var(--c-soft);
+  font-size: clamp(15px, 0.9375rem, 18px);
+  font-weight: 500;
+  font-stretch: 108%;
+  line-height: 1;
+  pointer-events: none;
+}
+.nav nav {
+  perspective: 704px;
+}
+.rig {
+  --up: inherit;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 48px;
+  transform-style: preserve-3d;
+}
+.rig > * {
+  pointer-events: auto;
+}
+
+/* Until the page's code has worked out the sizes there is only the gear, and the other pieces come out of it */
+.nav:not([data-ready]) :is(.core, .action, .rod) {
+  visibility: hidden;
+}
+.nav:not([data-ready]) .puck {
+  transform: translateX(-50%);
+  border-radius: 14px;
+}
+
+/* Shared by the solid pieces: a lit top edge and a dark lower one */
+.puck,
+.action {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 48px;
+  background: var(--piece);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    inset 0 2px 0 -1px var(--c-mid);
+}
+.rod {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 8px;
+  margin-top: -4px;
+  background: linear-gradient(var(--c-mid), var(--c-iron) 40%, var(--c-graphite));
+  transform-origin: 0 50%;
+}
+
+/* Gear */
+.puck {
+  z-index: 3;
+  display: grid;
+  width: 48px;
+  color: var(--c-paper);
+}
+.gear,
+.ring {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+.gear {
+  padding: 4.8px;
+  /* Turns as a finished picture. Rotating the shapes inside it would repaint the menu on every scrolled frame */
+  will-change: transform;
+}
+.puck:hover {
+  color: var(--c-white);
+}
+.ring {
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--c-soft);
+  stroke-width: 1.5;
+}
+.ring circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* Action */
+.action {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding-inline: 20px;
+  border-radius: 14px;
+  background: var(--c-soft);
+  box-shadow: inset 0 -2px 0 -1px var(--c-ash);
+  color: var(--c-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.action:hover {
+  background: var(--c-white);
+}
+.action[aria-hidden='true'] {
+  pointer-events: none;
+}
+
+/* Menu piece: always as large as the open panel, cut down to the current shape */
+.core {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: min(100vw - 16px, 640px);
+  left: calc(min(100vw - 16px, 640px) / -2);
+  background: linear-gradient(var(--c-mid), var(--edge) 48px);
+}
+.face {
+  background: var(--piece);
+}
+.row {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px 0 16px;
+  text-align: left;
+}
+.gauge {
+  position: relative;
+  flex: none;
+  width: 4px;
+  height: 20px;
+  margin-right: 10px;
+  background: linear-gradient(90deg, transparent 1.5px, var(--c-mid) 1.5px 2.5px, transparent 2.5px);
+}
+.gauge i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--c-soft);
+}
+.label {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  overflow: clip;
+  white-space: nowrap;
+}
+.label span {
+  position: absolute;
+  inset: 0;
+  line-height: 24px;
+}
+.latch {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 10px;
+}
+.latch i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+}
+.latch i:first-child {
+  top: 1px;
+}
+.latch i:last-child {
+  bottom: 1px;
+}
+.row:hover .latch i:first-child {
+  transform: translateX(3px);
+}
+.row:hover .latch i:last-child {
+  transform: translateX(-3px);
+}
+.nav[data-mode='open'] .latch i:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+.nav[data-mode='open'] .latch i:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+.nav[data-mode='open'] .row {
+  padding-left: 64px;
+}
+.nav[data-mode='open'] .gauge,
+.nav[data-mode='game'] .latch {
+  display: none;
+}
+
+/* Open panel */
+/* Hidden for real once it has folded away */
+.panel[inert] {
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+.panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 24px;
+  padding: 68px 24px 12px;
+}
+.list a {
+  display: grid;
+  grid-template-columns: minmax(136px, auto) 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 7.2px;
+  overflow: clip;
+  color: var(--c-ash);
+  text-decoration: none;
+}
+.list a:hover,
+.list a:focus-visible,
+.list a[aria-current] {
+  color: var(--c-white);
+}
+.name {
+  font-size: 44px;
+  font-weight: 620;
+  font-stretch: 62%;
+  line-height: 0.95;
+}
+.note {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--c-ash);
+}
+.tower {
+  height: 336px;
+  color: var(--c-mid);
+}
+.tower path {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  max-width: none;
+  margin-top: 12px;
+  border-top: 1px solid var(--edge);
+}
+.foot > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+  color: var(--c-ash);
+}
+.foot > *:hover {
+  color: var(--c-white);
+}
+.foot button span {
+  margin-left: 0.4em;
+  color: var(--c-soft);
+}
+.ruler {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+/* The pieces are clipped, so focus is drawn inside them */
+.nav :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+  border-radius: 9px;
+}
+.action:focus-visible {
+  outline-color: var(--c-ink);
+}
+
+/* Within reach of the thumb: the same object at the bottom, unfolding upwards */
+@media (max-width: 59.99rem) {
+  .nav {
+    --up: 1;
+    inset: auto 0 max(14.4px, env(safe-area-inset-bottom));
+  }
+  .rig {
+    top: auto;
+    bottom: 0;
+  }
+  .core {
+    top: auto;
+    bottom: 0;
+  }
+  .row {
+    top: auto;
+    bottom: 0;
+  }
+  .panel {
+    padding: 20px 20px 56px;
+  }
+  .foot {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 34rem) {
+  .panel {
+    gap: 0 8px;
+  }
+  .list a {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 8px;
+  }
+  .note {
+    display: none;
+  }
+  .name {
+    font-size: 41.6px;
+  }
+  .tower {
+    height: 320px;
+  }
+}
+@media (max-height: 33.99rem) {
+  .panel {
+    padding-top: 16px;
+  }
+  .list {
+    columns: 2;
+  }
+  .list a {
+    padding-block: 5.6px;
+  }
+  .name {
+    font-size: 32px;
+  }
+  .note,
+  .tower {
+    display: none;
+  }
+}
+@media (min-width: 60rem) and (max-height: 33.99rem) {
+  .panel {
+    padding-top: 60px;
+  }
+}

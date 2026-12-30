@@ -1,0 +1,12 @@
+/* At least a screen tall in every state, also while its content is still on the way */
+.footer {
+  min-height: 100lvh;
+  display: grid;
+}
+:global([data-stage='live']) .footer[data-ground] {
+  background: none;
+}
+.plain {
+  grid-column: 1 / -1;
+  padding-block: var(--s-5);
+}

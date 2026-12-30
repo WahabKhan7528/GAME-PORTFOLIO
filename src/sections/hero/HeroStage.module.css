@@ -1,0 +1,34 @@
+/* Fixed behind the whole page. As tall as a phone's screen with its address bar folded away */
+.view {
+  position: fixed;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 100lvh;
+  overflow: clip;
+  background: var(--c-ink);
+  pointer-events: none;
+}
+.canvas,
+.poster {
+  position: absolute;
+  inset: 0;
+}
+.canvas {
+  opacity: 0;
+  transition: opacity 0.5s linear;
+}
+.canvas[data-on='true'] {
+  opacity: 1;
+}
+.poster {
+  width: 100%;
+  height: 100svh;
+  object-fit: contain;
+  object-position: 78% 50%;
+}
+@media (max-width: 59.99rem) and (orientation: portrait) {
+  .poster {
+    object-position: 50% 8%;
+    height: 62svh;
+  }
+}

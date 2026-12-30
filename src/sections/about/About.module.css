@@ -1,0 +1,141 @@
+/* While the 3D stage is live this section is a window: the canvas behind it draws the paper and the building */
+:global([data-stage='live']) .about[data-ground] {
+  background: none;
+}
+.plain {
+  /* As tall as the whole story will be, so that nothing below moves when it arrives: one sheet and five storeys */
+  min-height: calc(100lvh + 4 * 88lvh + 100lvh);
+}
+.sheet {
+  min-height: 100lvh;
+  align-content: center;
+  padding-block: var(--s-5);
+}
+.statement {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: center;
+  font-size: min(calc(var(--t-title) * 1.45), 13.5svh);
+  max-width: 7.4em;
+}
+.statement :global(.slot) {
+  position: relative;
+  display: block;
+  width: fit-content;
+  overflow: clip;
+  /* Room for descenders, which the tight leading would otherwise cut */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.statement :global(.slot) > span {
+  display: inline-block;
+}
+.statement :global(.slot)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.13em;
+  height: 1.5px;
+  background: var(--c-mid);
+  transform: scaleX(var(--guide, 0));
+  transform-origin: var(--from, 0%) 0;
+}
+/* Stands in for the canvas where there is no 3D */
+.still {
+  display: none;
+  height: auto;
+}
+:global([data-stage='off']) .still {
+  display: block;
+  grid-column: 7 / -1;
+  grid-row: 1;
+  filter: brightness(0.25);
+}
+
+.storey {
+  min-height: 88lvh;
+  align-content: center;
+}
+.storey:last-child {
+  /* The finished building stays for a moment before the next section covers it */
+  min-height: 100lvh;
+}
+.card {
+  grid-column: 1 / -1;
+}
+.rule {
+  display: block;
+  height: 2px;
+  margin-bottom: 1rem;
+  background: var(--text);
+  transform-origin: 0 0;
+}
+.card :global(.t-label) {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: none;
+}
+.title {
+  margin-top: 0.35em;
+  padding-bottom: 0.12em;
+  overflow: clip;
+  font-size: calc(var(--t-title) * 0.94);
+  line-height: 0.95;
+}
+.title span {
+  display: inline-block;
+}
+.text {
+  margin-top: 0.7em;
+  max-width: 30rem;
+}
+@media (min-width: 60rem) {
+  .card {
+    grid-column: 1 / 6;
+  }
+}
+
+:global([data-stage='off']) .storey {
+  min-height: 0;
+  padding-block: var(--s-4);
+}
+
+/* Tall screens: the building above, a sheet of text sliding up over it */
+@media (max-aspect-ratio: 23 / 20) {
+  .plain {
+    min-height: calc(100lvh + 4 * 105svh + 115svh);
+  }
+  .sheet {
+    align-content: end;
+    padding-bottom: calc(var(--s-4) + 4rem);
+  }
+  .statement {
+    max-width: 14em;
+    font-size: min(calc(var(--t-title) * 1.45), 7.4svh);
+  }
+  .storey {
+    min-height: 105svh;
+    align-content: end;
+    padding-inline: 0;
+  }
+  .storey:last-child {
+    min-height: 115svh;
+  }
+  .card {
+    grid-column: 1 / -1;
+    padding: 0 max(var(--margin), env(safe-area-inset-right)) calc(var(--s-4) + 4.5rem) max(var(--margin), env(safe-area-inset-left));
+    background: var(--ground);
+  }
+  :global([data-stage='off']) .still {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+@media (max-height: 33.99rem) and (min-aspect-ratio: 23 / 20) {
+  .title {
+    font-size: 1.75rem;
+  }
+  .card {
+    grid-column: 1 / calc(var(--columns) / 2 + 1);
+  }
+}

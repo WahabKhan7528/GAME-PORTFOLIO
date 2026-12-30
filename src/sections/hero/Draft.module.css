@@ -1,0 +1,66 @@
+.draft {
+  --drawn: 0;
+  /* The outline fills the height from the tip of the mast to the core, not the whole picture */
+  --from: 0.92;
+  --to: 0.015;
+  --scale: 1;
+  --x: 0.66;
+  --y: 0.5;
+  --ratio: 0.96;
+  --edge: calc(var(--from) + (var(--to) - var(--from)) * var(--drawn));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* The page's code works out where it belongs (frameFor in director.ts). For most screens the answer is always the same, so it can be there before that */
+@media (min-aspect-ratio: 23 / 20) and (max-aspect-ratio: 8 / 5) {
+  .draft:not([data-placed]) {
+    visibility: hidden;
+  }
+}
+.sheet {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * (1 - var(--scale)) * 100%);
+  height: calc(var(--scale) * 100%);
+  aspect-ratio: var(--ratio);
+  transform: translateX(-50%);
+  clip-path: inset(calc(var(--edge) * 100%) -10% 0);
+}
+.sheet img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+/* As tall as the view, so that moving it by a share of itself is a pure transform and never a layout shift */
+.level {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: 0;
+  width: min(30rem, 86vw);
+  height: 100%;
+  transform: translate(-50%, calc((var(--y) * (1 - var(--scale)) + var(--scale) * var(--edge)) * 100%));
+}
+.level i {
+  display: block;
+  height: 1px;
+  background: var(--c-ash);
+  transform-origin: 0 0;
+}
+.level span {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.35rem);
+  color: var(--c-soft);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-aspect-ratio: 23 / 20) {
+  .draft {
+    /* Below this the type covers the island */
+    --from: 0.66;
+    --to: 0.045;
+    --x: 0.5;
+    --y: 0.4;
+    --ratio: 0.62;
+  }
+}

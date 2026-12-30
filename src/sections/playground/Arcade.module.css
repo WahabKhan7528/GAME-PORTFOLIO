@@ -1,0 +1,90 @@
+/* The words of the game on the left; its menu follows them, its picture takes the right side (see src/games) */
+.arcade {
+  position: relative;
+  min-height: 100lvh;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  padding-block: 4.75rem calc(var(--s-4) + 3rem);
+}
+.head {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-3);
+  margin-top: 0.75rem;
+}
+.list button {
+  min-height: 2.75rem;
+  color: var(--text-2);
+}
+.list button:hover {
+  color: var(--text);
+}
+.list [aria-pressed='true'] {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--text);
+}
+.words {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: var(--s-3);
+}
+.title {
+  /* Tips over around its own middle, not that of the column */
+  width: fit-content;
+  font-size: calc(var(--t-display) * 0.86);
+}
+.failed {
+  grid-column: 1 / -1;
+  margin-top: var(--s-3);
+}
+/* The room the game's picture and menu will take (see EchoProtocol.module.css), so that the page below stays where it is when they arrive */
+.room {
+  grid-column: 1 / -1;
+  grid-row: 3 / 5;
+  min-height: calc(max(17rem, min(98vw, 43svh)) + 16.1rem);
+  margin-top: calc(var(--s-1) + var(--s-3));
+}
+@media (min-width: 60rem) {
+  .room {
+    grid-row: 3;
+    min-height: calc(15.2rem + 5.1vw);
+    margin-top: var(--s-3);
+  }
+  .arcade {
+    padding-block: 5.5rem 2.5rem;
+  }
+  .words {
+    grid-column: 1 / 6;
+    margin-top: var(--s-2);
+  }
+  /* Everything down to the last floor of the list fits on one screen */
+  .title {
+    font-size: min(calc(var(--t-display) * 0.86), 13svh);
+  }
+}
+/* Landscape phones */
+@media (max-height: 33.99rem) and (min-aspect-ratio: 23 / 20) {
+  .room {
+    grid-row: 3;
+    min-height: 16.25rem;
+    margin-top: 1rem;
+  }
+  .arcade {
+    --columns: 12;
+    padding-top: 2rem;
+  }
+  .words {
+    grid-column: 1 / 7;
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+  .title {
+    font-size: calc(var(--t-display) * 0.62);
+  }
+}
